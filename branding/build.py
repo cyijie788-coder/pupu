@@ -89,7 +89,7 @@ def executable(original, destination, modules, temp):
     with destination.open('ab') as out, pkg.open('rb') as src:
         shutil.copyfileobj(src, out)
     osx.fix_exe_for_code_signing(str(destination))
-    osx.sign_binary(str(destination), '-')
+    osx.sign_binary(str(destination), None)
 
 
 def build(base, output):

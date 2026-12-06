@@ -135,6 +135,10 @@ def build(base, output):
                        build_time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                        build_profile_sha256=hashlib.sha256((resources/'build_profile.json').read_bytes()).hexdigest())
         write_json(upstream, authors)
+        skill_manifest = resources / 'skills/lulu-agent/manifest.json'
+        skill = json.loads(skill_manifest.read_text())
+        skill['product_identity']['source_revision'] = head
+        write_json(skill_manifest, skill)
         descriptor = resources / 'standalone-install.v1.json'
         write_json(descriptor, {**json.loads(descriptor.read_text()), 'source_revision': head})
         info = bundle / 'Contents/Info.plist'
@@ -148,6 +152,8 @@ def build(base, output):
         info.write_bytes(plistlib.dumps(values))
         run('codesign', '--force', '--sign', '-', '--timestamp=none', bundle)
         run('codesign', '--verify', '--deep', '--strict', bundle)
+        from src.core.agent_entry.standalone_source import inspect_install_source
+        inspect_install_source(bundle)
         bundle.rename(output)
 
 

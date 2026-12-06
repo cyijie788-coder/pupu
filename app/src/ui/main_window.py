@@ -3981,7 +3981,12 @@ class MainWindow(QWidget):
 
     # ---------------- 飞书作品库 ---------------- #
     def _config_feishu(self) -> None:
-        self.open_feishu_connection()
+        from .feishu_connection import WikiBrowser
+        browser = WikiBrowser(self)
+        settings_requested = browser.exec() == WikiBrowser.OpenSettings
+        browser.deleteLater()
+        if settings_requested:
+            self.open_feishu_connection()
 
     def open_feishu_connection(self, save_dialog=None) -> bool:
         """Keep a save draft alive while the user visits connection settings."""

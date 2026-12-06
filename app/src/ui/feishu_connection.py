@@ -1,8 +1,12 @@
 """Persistent step-by-step Feishu connection page in Settings."""
 from __future__ import annotations
-from PySide6.QtCore import Qt, QThread, Signal, QTimer, QUrl
+import json
+import re
+import shutil
+from pathlib import Path
+from PySide6.QtCore import Qt, QThread, Signal, QTimer, QUrl, QProcess
 from PySide6.QtGui import QColor, QDesktopServices, QGuiApplication
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel, QLineEdit, QPushButton, QFrame, QScrollArea
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel, QLineEdit, QPushButton, QFrame, QScrollArea, QDialog, QListWidget, QListWidgetItem
 from ..core import feishu, secrets
 from . import theme as T, icons, dialogs
 
@@ -253,3 +257,147 @@ def open_connection_settings(parent,save_dialog=None):
             return navigate(save_dialog) is not False
         owner=owner.parentWidget()
     return False
+
+
+class WikiBrowser(QDialog):
+    """Browse with the user's existing official Feishu CLI session on this Mac."""
+    OpenSettings = 2
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle('飞书知识库')
+        self.resize(620, 470)
+        self.space = ''
+        self.path = []
+        self.browsing_spaces = True
+        self.process = None
+        layout = QVBoxLayout(self)
+        self.heading = QLabel('飞书知识库')
+        self.heading.setStyleSheet('font-size:20px; font-weight:600')
+        self.status = QLabel()
+        self.status.setWordWrap(True)
+        self.items = QListWidget()
+        self.items.setAccessibleName('知识库目录')
+        self.items.itemDoubleClicked.connect(self.activate_item)
+        layout.addWidget(self.heading)
+        layout.addWidget(self.status)
+        layout.addWidget(self.items)
+        actions = QHBoxLayout()
+        self.back_button = QPushButton('上一级')
+        self.back_button.clicked.connect(self.back)
+        self.open_button = QPushButton('打开文档')
+        self.open_button.clicked.connect(self.open_selected)
+        self.children_button = QPushButton('查看子目录')
+        self.children_button.clicked.connect(self.open_children)
+        self.retry_button = QPushButton('刷新')
+        self.retry_button.clicked.connect(self.load)
+        settings = QPushButton('存入飞书设置')
+        settings.clicked.connect(lambda: self.done(self.OpenSettings))
+        for control in (self.back_button, self.open_button, self.children_button, self.retry_button, settings):
+            actions.addWidget(control)
+        layout.addLayout(actions)
+        self.items.itemSelectionChanged.connect(self.update_buttons)
+        self.load()
+
+    def selected(self):
+        item = self.items.currentItem()
+        return item.data(Qt.ItemDataRole.UserRole) if item else {}
+
+    def update_buttons(self):
+        record = self.selected()
+        idle = self.process is None
+        self.back_button.setEnabled(idle and not self.browsing_spaces)
+        self.open_button.setText('进入知识库' if self.browsing_spaces else '打开文档')
+        self.open_button.setEnabled(idle and bool(record))
+        self.children_button.setEnabled(idle and bool(record.get('has_child')))
+        self.retry_button.setEnabled(idle)
+
+    def load(self):
+        self.items.clear()
+        self.heading.setText('  /  '.join(title for token, title in self.path) or '飞书知识库')
+        self.browsing_spaces = not self.space
+        installed = Path.home() / '.local/bin/lark-cli'
+        cli = str(installed) if installed.is_file() else shutil.which('lark-cli')
+        self.update_buttons()
+        if not cli:
+            self.status.setText('本机未找到飞书官方 lark-cli。安装并登录后点刷新，或使用下方的存入飞书设置。')
+            return
+        args = ['wiki', '+space-list'] if self.browsing_spaces else ['wiki', '+node-list', '--space-id', self.space]
+        if len(self.path) > 1:
+            args.extend(['--parent-node-token', self.path[-1][0]])
+        args.extend(['--as', 'user', '--page-all', '--page-limit', '0', '--format', 'json'])
+        process = QProcess(self)
+        self.process = process
+        self.update_buttons()
+        process.finished.connect(self.loaded)
+        process.errorOccurred.connect(self.failed)
+        self.status.setText('正在读取飞书目录…')
+        process.start(cli, args)
+
+    def failed(self, error):
+        if error == QProcess.ProcessError.FailedToStart:
+            self.loaded(-1)
+
+    def loaded(self, code, _state=None):
+        process = self.process
+        if process is None:
+            return
+        self.process = None
+        result = {}
+        if code == 0:
+            try:
+                result = json.loads(bytes(process.readAllStandardOutput()))
+            except (ValueError, UnicodeError):
+                pass
+        process.deleteLater()
+        if not result.get('ok'):
+            self.status.setText('未能读取目录。请确认网络和本机 lark-cli 的飞书登录状态，再点刷新。')
+            self.update_buttons()
+            return
+        rows = result['data']['spaces' if self.browsing_spaces else 'nodes']
+        for row in rows:
+            item = QListWidgetItem(row.get('name') or row.get('title') or '无标题')
+            item.setData(Qt.ItemDataRole.UserRole, row)
+            self.items.addItem(item)
+        self.status.setText(f'已连接飞书 · 共 {len(rows)} 项')
+        if rows:
+            self.items.setCurrentRow(0)
+        self.update_buttons()
+
+    def activate_item(self, item):
+        if self.browsing_spaces or item.data(Qt.ItemDataRole.UserRole).get('has_child'):
+            self.open_children()
+        else:
+            self.open_selected()
+
+    def open_children(self):
+        row = self.selected()
+        if self.browsing_spaces and row:
+            self.space = row['space_id']
+            self.path = [(self.space, row['name'])]
+        elif row.get('has_child'):
+            self.path.append((row['node_token'], row.get('title') or '无标题'))
+        else:
+            return
+        self.load()
+
+    def open_selected(self):
+        if self.browsing_spaces:
+            self.open_children()
+            return
+        token = self.selected().get('node_token', '')
+        if re.fullmatch(r'[a-zA-Z0-9]+', token):
+            QDesktopServices.openUrl(QUrl('https://feishu.cn/wiki/' + token))
+
+    def back(self):
+        if self.path:
+            self.path.pop()
+        if not self.path:
+            self.space = ''
+        self.load()
+
+    def done(self, code):
+        if self.process is not None:
+            self.process.kill()
+            self.process.waitForFinished(1000)
+        super().done(code)

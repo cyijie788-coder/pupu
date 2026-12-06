@@ -50,3 +50,43 @@
 @media(max-width:680px){.utility-page[data-page=trash]{padding:17px 15px 18px}.trash-retention-note{display:none}.trash-heading{min-height:58px;margin-bottom:15px}.trash-toolbar{flex-wrap:wrap}.trash-type-tabs{width:215px}.trash-search{width:170px}.trash-sort{padding:0 5px}.trash-browser{height:auto;grid-template-columns:minmax(250px,40%) minmax(0,1fr)}.trash-item-symbol{display:none}.trash-preview h2{font-size:20px}.trash-preview-head{padding:20px 19px 0}.trash-preview-body{padding:19px}.trash-preview-footer{padding:12px 15px}.trash-shortcuts,.trash-bulk-bar>i{display:none}}
 @media(max-height:760px){.utility-page[data-page=trash]{padding-top:16px}.trash-heading{min-height:58px;margin-bottom:15px}.trash-toolbar{min-height:58px;padding-top:9px;padding-bottom:9px}.trash-preview-head{padding-top:19px}.trash-preview h2{font-size:21px}.trash-preview-tabs{margin-top:13px}.trash-preview-body{padding-top:18px;padding-bottom:18px}.trash-preview-footer{min-height:58px;padding-top:10px;padding-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.trash-heading,.trash-shell,.trash-item,.trash-bulk-bar,#dialog.archive-delete-modal,.trash-removing{animation:none}.trash-tab-slider,.trash-preview-tabs button:after,.trash-check,.trash-audio-play{transition:none}}
+
+/* pupu workbench */
+:root, html body {
+  --base: #f3f6fa; --bg: #f3f6fa; --canvas: #f3f6fa; --nav: #e9eff7;
+  --surface: #fff; --paper: #fff; --panel: #f7f9fc; --soft: #f1f5fa;
+  --rail: #edf2f8; --ink: #182842; --muted: #526778; --line: #cddae5;
+  --line-soft: #e0e8ee; --soft-line: #d8e1eb; --accent: #176b70;
+  --accent-ink: #13545f; --accent-hover: #13545f; --primary: #176b70;
+  --blue: #176b70; --blue-dark: #13545f; --wash: #ddf2ef;
+  --blue-wash: #ddf2ef; --tint: #e3f2f0; --selected: #dcf0ed;
+  --hover: #e9eef7; --focus: #246d84; --fiber: none;
+  --serif: "PingFang SC", -apple-system, sans-serif;
+}
+html body, html body .main, html body .app-window, html body .settings-shell,
+html body .app-frame, html body .page-scroll, html body main#workspace {
+  background: #f3f6fa;
+}
+body .main::before, body .app-window::before { background-image: none !important; }
+html body :is(h1,h2,h3,.page-heading h1,.page-header h1,.heading h1,.list-heading h1) {
+  font-family: "PingFang SC", -apple-system, sans-serif; color: #182842;
+}
+body :is(.page-heading,.page-header,.heading,.pagehead) {
+  border-left-color: #259e98; border-inline-start-color: #259e98;
+}
+body :is(.page-heading,.page-header,.heading,.pagehead) h1 {
+  letter-spacing: -.035em; font-weight: 650;
+}
+body :is(.btn.primary,button.primary):enabled {
+  background: #176b70; color: #fff; border-color: #176b70;
+}
+body :is(.btn.primary,button.primary):enabled:hover {background: #10565e; color: #fff;}
+body .nav-button[aria-current=page],body .tabs button[aria-selected=true] {
+  color: #12595d; background: #d5eeeb;
+}
+body :is(.sidebar,.rail,.list-pane) {background: #eaf0f7; border-color: #cfdae6;}
+body :is(.list-head,.list-foot,.agent-column,.detail) {background-color: #f8fafd; background-image: none;}
+body :is(.metrics,.live-overview,.canvas,.settings-card,.section-card,.model-card) {
+  border-color: #cbd9e5; background-color: #fff; background-image: none;
+}
+body :focus-visible {outline-color: #276c87;}

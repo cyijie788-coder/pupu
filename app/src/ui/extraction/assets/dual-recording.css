@@ -46,3 +46,66 @@
 @container(max-width:450px){.d-track{padding:8px}.d-head{gap:3px}.d-head b{font-size:13px}.d-gauge{width:25px;height:25px}.dual-recorder .d-switch{width:30px}.d-bottom button{padding-inline:8px}}
 @container(max-width:395px){.d-bottom button{min-width:min(76px,100%);padding-inline:5px}.d-bottom svg{display:none}}
 @media(prefers-reduced-motion:reduce){.d-switch i:after{transition:none}}
+
+/* pupu workbench */
+:root, html body {
+  --base: #f3f6fa; --bg: #f3f6fa; --canvas: #f3f6fa; --nav: #e9eff7;
+  --surface: #fff; --paper: #fff; --panel: #f7f9fc; --soft: #f1f5fa;
+  --rail: #edf2f8; --ink: #182842; --muted: #526778; --line: #cddae5;
+  --line-soft: #e0e8ee; --soft-line: #d8e1eb; --accent: #176b70;
+  --accent-ink: #13545f; --accent-hover: #13545f; --primary: #176b70;
+  --blue: #176b70; --blue-dark: #13545f; --wash: #ddf2ef;
+  --blue-wash: #ddf2ef; --tint: #e3f2f0; --selected: #dcf0ed;
+  --hover: #e9eef7; --focus: #246d84; --fiber: none;
+  --serif: "PingFang SC", -apple-system, sans-serif;
+}
+html body, html body .main, html body .app-window, html body .settings-shell,
+html body .app-frame, html body .page-scroll, html body main#workspace {
+  background: #f3f6fa;
+}
+body .main::before, body .app-window::before { background-image: none !important; }
+html body :is(h1,h2,h3,.page-heading h1,.page-header h1,.heading h1,.list-heading h1) {
+  font-family: "PingFang SC", -apple-system, sans-serif; color: #182842;
+}
+body :is(.page-heading,.page-header,.heading,.pagehead) {
+  border-left-color: #259e98; border-inline-start-color: #259e98;
+}
+body :is(.page-heading,.page-header,.heading,.pagehead) h1 {
+  letter-spacing: -.035em; font-weight: 650;
+}
+body :is(.btn.primary,button.primary):enabled {
+  background: #176b70; color: #fff; border-color: #176b70;
+}
+body :is(.btn.primary,button.primary):enabled:hover {background: #10565e; color: #fff;}
+body .nav-button[aria-current=page],body .tabs button[aria-selected=true] {
+  color: #12595d; background: #d5eeeb;
+}
+body :is(.sidebar,.rail,.list-pane) {background: #eaf0f7; border-color: #cfdae6;}
+body :is(.list-head,.list-foot,.agent-column,.detail) {background-color: #f8fafd; background-image: none;}
+body :is(.metrics,.live-overview,.canvas,.settings-card,.section-card,.model-card) {
+  border-color: #cbd9e5; background-color: #fff; background-image: none;
+}
+body :focus-visible {outline-color: #276c87;}
+#main, #main #workspace { background: #f3f6fa !important; }
+#main .pagehead h1 {font: 650 27px/1.28 "PingFang SC",sans-serif; color:#182842;}
+#main .pagehead {border-left:3px solid #26988d; padding-left:14px;}
+#main .canvas {background: white !important; border:1px solid #cbd9e5; border-radius:18px; box-shadow:0 8px 22px #1b365810;}
+#main .file-side, #main .link-side {background:#fff !important; border-color:#dce5ed;}
+#main .dropzone {background:#edf8f6 !important; border:1px dashed #78aca9 !important; border-radius:13px;}
+#main .dropzone::before, #main .dropzone::after {background-image:none !important;}
+#main .dropzone:focus-visible, #main .dropzone:hover {background:#e0f3ee !important; border-color:#247975 !important;}
+#main .dropzone :is(h3,.choose) {color:#174e59;}
+#main .dropzone h3 {font:650 18px/1.4 "PingFang SC",sans-serif;}
+#main .dropzone .formats {color:#4c6e73;}
+#main .url-form input {background:#f5f8fb; border-color:#b9cbd9;}
+#main .link-side .lead svg {color:#287878;}
+#main .pupu-wave {height:42px; width:72px; display:flex; align-items:center; justify-content:center; gap:3px; margin:0 auto 6px;}
+#main .pupu-wave i {width:4px;height:14px;border-radius:4px;background:#238582;}
+#main .pupu-wave i:nth-child(2n) {height:23px;}
+#main .pupu-wave i:nth-child(3n) {height:31px;}
+#main .pupu-wave i:nth-child(5) {height:42px;background:#175763;}
+#main .boardbar, #main .task-card {border-color:#d3dfe9;}
+#main .recorder {background:#f1f4fb !important; border-color:#cddae6;}
+#main .d-primary:enabled {background:#2f416d; color:white;}
+#main .d-track {background:#ffffffb3; border-color:#d5dfea;}
+#main .boardbar h2 {font-family:"PingFang SC",sans-serif; color:#1c2c46;}

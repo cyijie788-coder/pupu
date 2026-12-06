@@ -51,7 +51,7 @@ SIDEBAR_TOTAL_TOP = 43
 PANE_TOGGLE_FALLBACK_Y = 5
 MAX_TRUSTED_SAFE_TOP = 64
 WINDOW_TITLE_W = 360
-BRAND_LOGO_SIZE = 60
+BRAND_LOGO_SIZE = 44
 
 # 折叠动画缓动：CSS easeInOutCubic 的三次贝塞尔（0.65,0,0.35,1），对称缓入缓出、丝滑
 _EASE_C1 = QPointF(0.65, 0.0)
@@ -821,7 +821,7 @@ class MainWindow(QWidget):
         brand = self.brand_row.layout()
         brand.setContentsMargins(8, 6, 8, 6)
         brand.setSpacing(8 if compact else 11)
-        logo_size = 52 if compact else BRAND_LOGO_SIZE
+        logo_size = 38 if compact else BRAND_LOGO_SIZE
         self.brand_logo_label.setFixedSize(logo_size, logo_size)
         self.brand_logo_label.setPixmap(icons.image_pixmap(T.asset("logo_mascot_transparent.png"), logo_size))
 
@@ -852,7 +852,7 @@ class MainWindow(QWidget):
         logo.setProperty("brandAsset", "logo_mascot_transparent.png")
         logo.setFixedSize(BRAND_LOGO_SIZE, BRAND_LOGO_SIZE)
         logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        logo.setAccessibleName("Lulu 品牌形象")
+        logo.setAccessibleName("pupu 图标")
         logo.setPixmap(
             icons.image_pixmap(
                 T.asset("logo_mascot_transparent.png"),
@@ -860,8 +860,11 @@ class MainWindow(QWidget):
             )
         )
         self.brand_logo_label = logo
-        brand.addStretch(1)
-        brand.addWidget(logo, 0, Qt.AlignmentFlag.AlignCenter)
+        brand.addWidget(logo, 0, Qt.AlignmentFlag.AlignVCenter)
+        wordmark = QLabel(APP_NAME)
+        wordmark.setObjectName("pupuWordmark")
+        wordmark.setAccessibleName(APP_NAME)
+        brand.addWidget(wordmark, 0, Qt.AlignmentFlag.AlignVCenter)
         brand.addStretch(1)
         lay.addWidget(brand_row)
 
@@ -894,7 +897,7 @@ class MainWindow(QWidget):
         lay.addWidget(self.feishu_nav)
 
         self.local_storage_note = QLabel("●  资料留在本地")
-        self.local_storage_note.setStyleSheet("font-size: 11px; color: #82796e; padding: 14px 12px 0;")
+        self.local_storage_note.setStyleSheet("font-size: 11px; color: #526774; padding: 14px 12px 0;")
         lay.addWidget(self.local_storage_note)
 
         self._sync_toggle_icons()
@@ -2749,12 +2752,12 @@ class MainWindow(QWidget):
             return str(exc)
         text = str(exc) or "系统声音录制失败"
         if "权限" in text or "permission" in text.lower() or "not authorized" in text.lower():
-            return "系统声音权限未打开。你可以先改为麦克风录音，或到系统设置允许 Lulu 录制电脑声音后重试。"
+            return "系统声音权限未打开。你可以先改为麦克风录音，或到系统设置允许 pupu 录制电脑声音后重试。"
         if "超时" in text:
             return "系统声音录制启动超时。你可以先改为麦克风录音，或检查系统声音权限后重试。"
         if "清晰" in text or "静音" in text or "没有录到" in text:
             return "没有录到清晰的系统声音，请先播放电脑声音后重试。"
-        return "系统声音录制失败，请检查保存位置后重试，或重新打开 Lulu。"
+        return "系统声音录制失败，请检查保存位置后重试，或重新打开 pupu。"
 
     def _stop_system_recording(self) -> None:
         session = self._system_rec_session
@@ -4353,7 +4356,7 @@ class MainWindow(QWidget):
         choice = dialogs.choose(
             self,
             "小红书专用浏览器仍在运行",
-            "退出 Lulu 时，你可以保留专用浏览器继续登录，"
+            "退出 pupu 时，你可以保留专用浏览器继续登录，"
             "也可以请求它正常关闭。关闭不会删除登录状态。",
             ["保留浏览器并退出", "同时关闭并退出"],
             current=0,
@@ -4380,8 +4383,8 @@ class MainWindow(QWidget):
                 choice = dialogs.choose(
                     self,
                     "专用浏览器仍在运行",
-                    "Lulu 没有强制结束浏览器，也没有删除专用登录状态。",
-                    ["返回处理", "浏览器保持运行，仍退出 Lulu"],
+                    "pupu 没有强制结束浏览器，也没有删除专用登录状态。",
+                    ["返回处理", "浏览器保持运行，仍退出 pupu"],
                     current=0,
                     cancel="取消",
                 )
@@ -4430,8 +4433,8 @@ class MainWindow(QWidget):
             if not dialogs.confirm(
                 self,
                 "还有任务正在处理",
-                "现在退出会中断正在处理的任务。确定退出 Lulu？",
-                ok="退出 Lulu",
+                "现在退出会中断正在处理的任务。确定退出 pupu？",
+                ok="退出 pupu",
                 cancel="继续任务",
             ):
                 e.ignore()

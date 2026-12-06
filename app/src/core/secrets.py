@@ -20,7 +20,7 @@ import threading
 from src.edition import is_experience
 
 _SERVICE = "Lulu"
-_EXPERIENCE_SERVICE = "Lulu Development Experience"
+_EXPERIENCE_SERVICE = "pupu"
 _CLEARED = "lulu.development-credential-cleared/v1"
 
 def _service():

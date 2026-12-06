@@ -1,61 +1,18 @@
-<p align="center"><img src="docs/assets/lulu-mascot.png" width="180" alt="Lulu 吉祥物"></p>
-<h1 align="center">Lulu</h1>
-<p align="center"><strong>完全开源、本地优先的 macOS 内容工作台。</strong></p>
-<p align="center">Apple Silicon · macOS 15+ · MIT · 无遥测 · 无激活码</p>
+# pupu
 
-当前版本为 **4.4.1**。正式下载以 [GitHub Releases](https://github.com/AidenXu-1/Lulu/releases/latest) 为准。
+pupu 是基于 Lulu 4.4.1 的个人版 macOS 内容工作台，适用于 Apple Silicon Mac 和 macOS 15 或更高版本。可以导入音视频转写、管理文稿、采集作品、录制直播和制作配音。侧栏、工作区和图标采用了新的设计。
 
-Lulu 将音视频转成可整理的文字，并提供评论采集、评论库、主页采集、直播录制、本地配音、文稿与音频管理，以及文稿旁的 AI 助手。完整产品源码、界面资源、后台与 CLI、构建脚本和 Agent Skill 都公开，支持自行运行、修改和构建。第一方代码采用 [MIT 许可](LICENSE)，第三方组件和模型遵守各自许可。
+将 pupu.app 拖入「应用程序」，也可以放入个人的「应用程序」文件夹。模型按需准备。个人版使用独立的运行目录及安装身份，通过新版 pupu 安装包更新。
 
-## 4.4.1 更新内容
+## 构建个人版
 
-- 新增抖音评论采集，粘贴作品链接即可读取一级评论和楼中楼。评论采集与主页采集共用 Lulu 专用浏览器的抖音登录。
-- 新增评论库。每次采集单独保存，支持搜索、收藏、引用到文稿和导出。评论可按点赞最多或最早发布查看，任务卡支持批量移入 macOS 废纸篓。
-- 评论未能全部读取时，会显示实际采到的数量。命令行支持采集、读取排名、展开回复和导出。
-- 内容提取支持在原任务卡重新提取并保留文稿历史。改进录音反馈、采集表格保存和飞书封面写入失败后的重试。
+在 Apple Silicon Mac 上安装 Python 3.11、PyInstaller 6.20.0 和 Xcode 命令行工具。取得与源码标签 v4.4.1 一致的原版 Lulu.app，可将其中签名的运行库用作构建缓存。本构建重新编译第一方 Python 模块并保留第三方运行库。构建只读取原包。
 
-## 使用方式
-
-| 入口 | 用途 |
-| --- | --- |
-| 内容提取 | 导入音视频或粘贴受支持的作品链接，生成文字并整理素材。 |
-| 评论采集与评论库 | 采集抖音评论和回复，按任务回看、搜索或导出。 |
-| 主页采集 | 按平台支持的范围采集公开作品；需要登录的流程由使用者本人完成。 |
-| 直播录制 | 查看主播状态，监控、录制、查看分段和弹幕。 |
-| 文案配音 | 使用已准备好的本地模型和音色。 |
-| 文稿与音频库 | 查找、编辑、组织、导出自己的资料。 |
-| AI 助手 | 连接使用者自己的模型服务，围绕文稿继续处理。 |
-
-## 安装、模型与更新
-
-从 [Releases](https://github.com/AidenXu-1/Lulu/releases/latest) 下载正式安装包，将 Lulu.app 放入“应用程序”并打开。当前包使用 ad-hoc 签名，尚未采用 Developer ID 签名和 Apple 公证；系统密码与授权由使用者本人处理。
-
-在“AI 大模型”中选择需要的模型。模型独立存放，普通覆盖更新无需重新下载。云端连接由使用者自愿配置；本地转录无需云端 API 或激活码。4.1.x 及更早版本首次升级需手动覆盖一次，4.2.1 起支持应用内更新；更新清单和文件均经过签名与摘要核验。
-
-## 让 Agent 调用 Lulu
-
-CLI 随 App 提供，配套 [Lulu Agent Skill](agent-skill/README.md) 可独立安装。先校验本机安装，再查询实际开放能力；不同版本的能力和模型以当前 App 返回结果为准。
-
-```text
-请阅读 https://github.com/AidenXu-1/Lulu/tree/main/agent-skill 的安装说明，完整安装 lulu-agent 到当前 Agent 的技能目录。保留 scripts 和 references，检查已有同名副本并只启用一个入口。安装后按 SKILL.md 校验本机 Lulu，再查询可用功能。本次只安装和检查连接，不下载模型、不修改文稿、不执行转录、配音或云端调用。
+```sh
+python3.11 branding/styles.py
+git status --short
+# 提交本地修改后运行
+python3.11 branding/build.py --base /Applications/Lulu.app --output ~/Applications/pupu.app
 ```
 
-主页采集、直播监控、录像管理及整场导出等入口按本机实际功能清单使用；旧版App不会因更新Skill自动获得新能力。
-
-## 源码与构建
-
-完整说明见 [BUILDING.md](BUILDING.md)。源码包含产品 GUI、后台、CLI、原生通信、当前 1683 项正式产品检查及必要夹具、配套 Skill、前端源文件、依赖和构建入口。私人开发历史、旧授权码后台、一次性操作工具、用户资料、模型权重和签名私钥不属于产品源码。
-
-| 目录 | 内容 |
-| --- | --- |
-| app/src | 产品实现与界面资源 |
-| app/native | 原生通信源码 |
-| app/packaging | 构建、安装与包体校验；配音和原生 ASR 构建入口 |
-| app/tests | 当前正式产品检查与必要夹具 |
-| app/skills、agent-skill | 随包与独立 Agent Skill |
-
-## 数据与联网
-
-默认本地转录在 Mac 上完成。链接采集和直播需要连接对应平台；云端 AI 仅在使用者主动调用时发送必要内容，飞书导出仅发送使用者选择的资料。Lulu 不加入遥测。第三方库、媒体工具和模型的来源与许可见 [第三方说明](THIRD_PARTY_NOTICES.md)。
-
-本版构建会执行1683项正式产品检查、包内运行、签名和隐私校验。更新方式与本版功能见 4.4.1 发布说明；未完整实测全部云厂商、多小时直播及其他电脑或系统。
+原始工程和完整构建方法见 [Lulu](https://github.com/AidenXu-1/Lulu) 和 [BUILDING.md](BUILDING.md)。第一方源码沿用 [MIT 许可证](LICENSE)，Lulu 原作者为兆基。第三方组件见 [第三方说明](THIRD_PARTY_NOTICES.md)。

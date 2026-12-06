@@ -11,7 +11,7 @@ def agent_cli_path() -> str:
     if getattr(sys, 'frozen', False):
         app = Path(sys.executable).parent.parent.parent
     elif edition.is_experience():
-        app = Path.home() / 'Applications/Lulu 开发体验版.app'
+        app = Path.home() / 'Applications/pupu.app'
     else:
         app = Path('/Applications/Lulu.app')
     return str(app / 'Contents/MacOS/lulu-agent-cli')
@@ -42,7 +42,7 @@ def agent_skill_install_prompt(repository_url: str) -> str:
     if edition.is_experience():
         cli = shlex.quote(agent_cli_path())
         return (
-            '请仅连接我正在使用的 Lulu 开发体验版。此版通过包内 CLI 调用，公开的稳定版 Skill 不适用于此连接。\n'
+            '请仅连接我正在使用的 pupu。此版通过包内 CLI 调用，公开的稳定版 Skill 不适用于此连接。\n'
             f'固定入口：{agent_cli_path()}\n'
             f'先运行 {cli} version --output json，再运行 {cli} capabilities --output json。\n'
             '确认返回的版本和可用能力；后续命令始终使用这个完整入口。连接失败或版本不匹配就停止，不切换到其他 Lulu。\n'

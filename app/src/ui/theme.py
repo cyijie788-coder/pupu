@@ -28,7 +28,7 @@ def asset(name: str) -> str:
 
 
 # ——— 字体（系统无 Noto 时回退；不随主题变）———
-SERIF = "Songti SC"      # 标题：温润衬线
+SERIF = "PingFang SC"      # 标题：温润衬线
 SANS = "PingFang SC"     # 正文：系统无衬线
 
 
@@ -179,11 +179,11 @@ class ConsumerTheme:
 # 暖陶土：现状基线，色值与重构前逐字一致（像素级不变）。
 WARM = Palette(
     name="warm",
-    BG="#F8F6F2", BG_DEEP="#EFEDE7", CARD="#FFFFFF",
-    INK="#2B2622", INK_SOFT="#6B6258", INK_FAINT="#A89D8D",
-    LINE="#E6E1D8", LINE_SOFT="#EFEBE3",
-    TERRA="#D17B53", TERRA_SOFT="#E7B49C", TERRA_WASH="#F7EAE1", TERRA_DEEP="#C46A40",
-    OLIVE="#8A8259", BLUE="#5B7A8C", BLUE_WASH="#E5EDF0",
+    BG="#F3F6FA", BG_DEEP="#E8EDF5", CARD="#FFFFFF",
+    INK="#1D2941", INK_SOFT="#4D6075", INK_FAINT="#637589",
+    LINE="#D3DEE7", LINE_SOFT="#E2E9EF",
+    TERRA="#305D73", TERRA_SOFT="#90BEBB", TERRA_WASH="#E0F3F0", TERRA_DEEP="#28536B",
+    OLIVE="#8A8259", BLUE="#286D77", BLUE_WASH="#DDF2F0",
     GREEN="#6E8B5E", GREEN_WASH="#E8EFE2", AMBER="#C28A2E", AMBER_WASH="#F6EDD9",
     DANGER="#C9503C",
     SHADOW_RGB=(43, 38, 34),
@@ -191,7 +191,7 @@ WARM = Palette(
     NAV_HOVER="rgba(255,255,255,0.55)", RAIL_HOVER="rgba(43,38,34,0.07)",
     SCROLL_HANDLE="rgba(43,38,34,0.15)", SCROLL_HANDLE_HOVER="rgba(43,38,34,0.30)",
     DROP_BG="rgba(246,231,221,0.45)", HOVER_RAISE="#FFFFFF",
-    TOOLTIP_BG="#2B2622", TOOLTIP_FG="#FFFFFF",
+    TOOLTIP_BG="#1D2941", TOOLTIP_FG="#FFFFFF",
 )
 
 THEMES = {"warm": WARM}
@@ -203,18 +203,18 @@ DEFAULT_THEME = "warm"
 CONSUMER_THEMES = {
     "warm": ConsumerTheme(
         name="warm",
-        canvas="#F5EFE4", surface="#FBF7EE", surface_alt="#EFE8DB",
-        ink="#2A2622", ink_soft="#4A433C", ink_muted="#6B6158", line="#D8CFBE",
-        accent="#537D96", accent_hover="#3F6179", accent_wash="rgba(83,125,150,0.08)",
-        accent_hairline="rgba(83,125,150,0.38)",
-        accent_hairline_active="rgba(83,125,150,0.68)",
+        canvas="#F3F6FA", surface="#FFFFFF", surface_alt="#E9EFF7",
+        ink="#182842", ink_soft="#354864", ink_muted="#526778", line="#CCDAE6",
+        accent="#176B70", accent_hover="#13545F", accent_wash="rgba(23,107,112,0.08)",
+        accent_hairline="rgba(23,107,112,0.38)",
+        accent_hairline_active="rgba(23,107,112,0.68)",
         danger="#8B2C1F",
         secondary="rgba(42,38,34,0.03)", secondary_hover="rgba(42,38,34,0.08)",
-        paper_edge="#FFFCF5",
-        paper_canvas_opacity=0.14,
-        paper_texture_opacity=0.135,
-        paper_rail_opacity=0.09,
-        paper_queue_opacity=0.085,
+        paper_edge="#FCFEFF",
+        paper_canvas_opacity=0.0,
+        paper_texture_opacity=0.0,
+        paper_rail_opacity=0.0,
+        paper_queue_opacity=0.0,
     ),
 
 }
@@ -247,7 +247,8 @@ def build_consumer_global_shell_qss(t: ConsumerTheme, p: Palette) -> str:
     scope = '[consumerThemeScope="globalShell"]'
     return f"""
 
-/* ===== Lulu consumer theme: explicitly opted-in global shell only ===== */
+QLabel#pupuWordmark {{ font-family: Helvetica Neue; font-size: 30px; font-weight: 800; color: #232951; background: transparent; }}
+/* Global application shell. */
 QFrame#sidebar{scope} {{
     background: {t.surface_work}; border: none; border-right: {t.border_width}px solid {t.line};
 }}

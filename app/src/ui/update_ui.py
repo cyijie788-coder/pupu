@@ -447,7 +447,7 @@ def _development_update(snapshot):
 
 def _state_presentation(snapshot):
     if _development_update(snapshot):
-        return ('neutral', '开发体验版单独更新', '请使用新版开发体验安装包更新；此版本不检查或安装稳定版更新。', '', '')
+        return ('neutral', 'pupu 个人版更新', '下载新版 pupu 安装包，即可更新这个个人版。', '', '')
     if snapshot.ui_state == "download_error" and snapshot.error_code == "cancelled":
         return ("neutral", "下载已暂停", "下载已暂停。下次将重新下载，当前版本不受影响。", "重新下载", "稍后")
     if snapshot.ui_state == "download_paused" and snapshot.error_code in {"network", "timeout", "http", "download"}:

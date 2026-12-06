@@ -11,9 +11,9 @@ import sys
 
 EXPERIENCE = "development-experience"
 EXPERIENCE_META = {
-    "app_name": "Lulu 开发体验版",
-    "artifact_prefix": "Lulu 开发体验版",
-    "bundle_id": "com.lulu.transcribe.development-experience",
+    "app_name": "pupu",
+    "artifact_prefix": "pupu",
+    "bundle_id": "app.pupu.workbench",
     "upload_target": "none",
     "entry": "run_external.py",
 }
@@ -57,7 +57,7 @@ def display_name() -> str:
 
 def product_data_root() -> Path:
     home = Path.home()
-    name = "Lulu Development Experience" if is_experience() else "Lulu"
+    name = "pupu" if is_experience() else "Lulu"
     if platform.system() == "Darwin":
         return home / "Library/Application Support" / name
     if platform.system() == "Windows":
@@ -73,8 +73,8 @@ def config_root() -> Path:
 
 def optional_integration_targets() -> tuple[Path, Path]:
     if is_experience():
-        return (Path.home() / ".agents/skills/lulu-experience-agent",
-                Path.home() / ".local/bin/lulu-experience")
+        return (Path.home() / ".agents/skills/pupu-agent",
+                Path.home() / ".local/bin/pupu")
     return Path.home() / ".agents/skills/lulu-agent", Path.home() / ".local/bin/lulu"
 
 

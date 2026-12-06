@@ -1,0 +1,23 @@
+#main, #main #workspace { background: #f3f6fa !important; }
+#main .pagehead h1 {font: 650 27px/1.28 "PingFang SC",sans-serif; color:#182842;}
+#main .pagehead {border-left:3px solid #26988d; padding-left:14px;}
+#main .canvas {background: white !important; border:1px solid #cbd9e5; border-radius:18px; box-shadow:0 8px 22px #1b365810;}
+#main .file-side, #main .link-side {background:#fff !important; border-color:#dce5ed;}
+#main .dropzone {background:#edf8f6 !important; border:1px dashed #78aca9 !important; border-radius:13px;}
+#main .dropzone::before, #main .dropzone::after {background-image:none !important;}
+#main .dropzone:focus-visible, #main .dropzone:hover {background:#e0f3ee !important; border-color:#247975 !important;}
+#main .dropzone :is(h3,.choose) {color:#174e59;}
+#main .dropzone h3 {font:650 18px/1.4 "PingFang SC",sans-serif;}
+#main .dropzone .formats {color:#4c6e73;}
+#main .url-form input {background:#f5f8fb; border-color:#b9cbd9;}
+#main .link-side .lead svg {color:#287878;}
+#main .pupu-wave {height:42px; width:72px; display:flex; align-items:center; justify-content:center; gap:3px; margin:0 auto 6px;}
+#main .pupu-wave i {width:4px;height:14px;border-radius:4px;background:#238582;}
+#main .pupu-wave i:nth-child(2n) {height:23px;}
+#main .pupu-wave i:nth-child(3n) {height:31px;}
+#main .pupu-wave i:nth-child(5) {height:42px;background:#175763;}
+#main .boardbar, #main .task-card {border-color:#d3dfe9;}
+#main .recorder {background:#f1f4fb !important; border-color:#cddae6;}
+#main .d-primary:enabled {background:#2f416d; color:white;}
+#main .d-track {background:#ffffffb3; border-color:#d5dfea;}
+#main .boardbar h2 {font-family:"PingFang SC",sans-serif; color:#1c2c46;}

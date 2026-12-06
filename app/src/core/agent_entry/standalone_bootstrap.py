@@ -51,7 +51,7 @@ def start_preparation(application, on_ready, *, on_start, on_failed):
     try:
         installed_app(app)
     except Exception:
-        QMessageBox.information(None, '安装 Lulu', '请先把 Lulu 拖入“应用程序”文件夹，再从那里打开。')
+        QMessageBox.information(None, '安装 pupu', '请先把 pupu 拖入“应用程序”文件夹，再从那里打开。')
         QTimer.singleShot(0, application.quit)
         return True
     process = QProcess(application)

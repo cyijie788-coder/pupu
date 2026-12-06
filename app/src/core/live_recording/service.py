@@ -471,7 +471,7 @@ class LiveService:
                 self.deleting.pop(rid, None)
 
     def output_dir(self):
-        return self.index.setting('directory', str(Path.home() / 'Movies' / ('Lulu开发体验版直播录制' if is_experience() else 'Lulu直播录制')))
+        return self.index.setting('directory', str(Path.home() / 'Movies' / ('pupu直播录制' if is_experience() else 'Lulu直播录制')))
 
     def _accept_sequence(self, operation, arguments):
         """Preserve click order even when preparation and pause arrive out of order."""

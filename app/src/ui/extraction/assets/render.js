@@ -291,7 +291,7 @@ function renderIntake(){
 
   $('#intake').innerHTML=`<div class="canvas"><div class="intake-grid">
   <div class="file-side"><div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="拖入或选择音视频文件" aria-dropeffect="copy" onclick="pickFiles()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pickFiles()}">
-    <div class="art-rest" aria-hidden="true"><span class="art-pool"></span><div class="paper-art"><img src="assets/paper-collage-v11.png" alt=""></div></div>
+    <div class="pupu-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <h3>拖入音视频文件</h3><span class="choose">选择文件 ${icon('arrow')}</span><span class="formats">MP3 · WAV · M4A · MP4 · MOV · 支持批量</span>
     <div class="hintdrop" aria-hidden="true"><span class="drop-symbol">${icon('upload')}</span><strong>松开即可添加</strong><span>支持一次拖入多个音视频文件</span></div>
   </div></div>

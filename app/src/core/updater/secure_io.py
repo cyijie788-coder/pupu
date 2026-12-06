@@ -22,7 +22,7 @@ def ensure_private_dir(path: Path) -> Path:
         try:
             info = current.lstat()
         except FileNotFoundError:
-            current.mkdir(mode=0o700)
+            current.mkdir(mode=0o700, exist_ok=True)
             info = current.lstat()
         if stat.S_ISLNK(info.st_mode) or not stat.S_ISDIR(info.st_mode):
             raise UpdateError("unsafe_path", "更新目录不安全")

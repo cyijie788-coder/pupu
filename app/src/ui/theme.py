@@ -247,6 +247,7 @@ def build_consumer_global_shell_qss(t: ConsumerTheme, p: Palette) -> str:
     scope = '[consumerThemeScope="globalShell"]'
     return f"""
 
+QLabel#pupuCredit {{ font-size: 10px; color: #486274; background: transparent; }}
 QLabel#pupuWordmark {{ font-family: Helvetica Neue; font-size: 30px; font-weight: 800; color: #232951; background: transparent; }}
 /* Global application shell. */
 QFrame#sidebar{scope} {{

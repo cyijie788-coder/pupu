@@ -130,7 +130,7 @@ def build(base, output):
                    'source_tree': tree, 'product_source_sha256': digest}
         write_json(resources / 'build_profile.json', profile)
         authors = json.loads(upstream.read_text())
-        authors.update(project='pupu', upstream_project='Lulu', source_commit=head, source_tree=tree,
+        authors.update(project='pupu', upstream_project='Lulu', customization_credit='个人定制：陈奕洁', source_commit=head, source_tree=tree,
                        build_git_commit=head[:7], product_source_sha256=digest,
                        build_time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                        build_profile_sha256=hashlib.sha256((resources/'build_profile.json').read_bytes()).hexdigest())
@@ -147,7 +147,7 @@ def build(base, output):
                     'NSMicrophoneUsageDescription', 'NSScreenCaptureUsageDescription'):
             values[key] = values[key].replace('Lulu', 'pupu')
         values.update(CFBundleIdentifier=EXPERIENCE_META['bundle_id'],
-                      CFBundleGetInfoString='pupu · 基于 Lulu 4.4.1 · 原作者 兆基',
+                      CFBundleGetInfoString='pupu · 个人定制：陈奕洁 · 基于 Lulu 4.4.1 · 原作者 兆基',
                       LuluBuildIdentity='experience', LuluUploadTarget='none')
         info.write_bytes(plistlib.dumps(values))
         run('codesign', '--force', '--sign', '-', '--timestamp=none', bundle)
